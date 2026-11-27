@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+:root {
+  --background: #f3f5fb;
+  --surface: #ffffff;
+  --surface-muted: #edf0f9;
+  --surface-elevated: #ffffff;
+  --sidebar: #14162d;
+  --sidebar-muted: #1e2140;
+  --sidebar-foreground: #edf0fb;
+  --sidebar-subtle: #979ec2;
+  --sidebar-border: #272b52;
+  --foreground: #171a33;
+  --muted-foreground: #58607e;
+  --border: #dce2f2;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-foreground: #ffffff;
+  --primary-soft: #eceefe;
+  --accent: #0ea5e9;
+  --success: #059669;
+  --success-soft: #d1fae5;
+  --warning: #d97706;
+  --warning-soft: #fef3c7;
+  --danger: #e11d48;
+  --danger-soft: #ffe4e6;
+}
+
+.dark {
+  --background: #0c0e1c;
+  --surface: #15182d;
+  --surface-muted: #1d213d;
+  --surface-elevated: #1b1f39;
+  --sidebar: #090b16;
+  --sidebar-muted: #14172e;
+  --sidebar-foreground: #edf0fb;
+  --sidebar-subtle: #8b93b8;
+  --sidebar-border: #1e2240;
+  --foreground: #edf0fb;
+  --muted-foreground: #9ba3c4;
+  --border: #272c4f;
+  --primary: #6366f1;
+  --primary-hover: #818cf8;
+  --primary-foreground: #ffffff;
+  --primary-soft: #222652;
+  --accent: #38bdf8;
+  --success: #10b981;
+  --success-soft: #064e3b;
+  --warning: #f59e0b;
+  --warning-soft: #451a03;
+  --danger: #fb7185;
+  --danger-soft: #4c0519;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-subtle: var(--sidebar-subtle);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+/* Crisp KaTeX styling and safe horizontal scroll on small phones */
+.katex-display {
+  margin: 0.55rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0.1rem;
+}
+
+.katex {
+  font-size: 1.04em;
+}
+
+/* Anchor highlight animation when jumping from quiz feedback to a theory formula */
+@keyframes anchor-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(79, 70, 229, 0.16);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
+  }
+}
+
+.formula-anchor-flash {
+  animation: anchor-pulse 1.4s ease-out 2;
+  border-color: var(--primary) !important;
+}
+
+/* Custom range slider for interactive math labs */
+input[type="range"].math-slider {
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .formula-anchor-flash {
+    animation: none;
+  }
+}
