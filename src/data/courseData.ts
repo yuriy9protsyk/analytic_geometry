@@ -10,8 +10,10 @@ import { module7 } from './module7';
 import { module8 } from './module8';
 import { module9 } from './module9';
 import { module10 } from './module10';
+import { module11 } from './module11';
 
 export const COURSE_MODULES: CourseModule[] = [
+  module11,
   module0,
   module1,
   module2,
@@ -37,6 +39,7 @@ export const MODULE_MAP: Record<ModuleId, CourseModule> = {
   mod8: module8,
   mod9: module9,
   mod10: module10,
+  mod11: module11,
 };
 
 export const FINAL_TEST_QUESTIONS: QuizQuestion[] = [
@@ -428,5 +431,35 @@ export const FINAL_TEST_QUESTIONS: QuizQuestion[] = [
     theoryModuleId: 'mod10',
     theoryAnchorId: 'm10-paraboloids-canonical',
     theoryLinkLabel: 'Гіперболічний параболоїд',
+  },
+  {
+    id: 'ft-25',
+    moduleId: 'mod11',
+    type: 'numeric',
+    prompt: '[Лекція 1] Дано матриці $A = \\begin{pmatrix} 2 & 1 \\\\ 3 & 0 \\end{pmatrix}$ та $B = \\begin{pmatrix} 1 & -2 \\\\ 4 & 5 \\end{pmatrix}$. Знайдіть елемент $(AB)_{21}$.',
+    inputLabel: '$(AB)_{21} =$',
+    expected: 3,
+    placeholder: 'Число',
+    explanation: 'Множимо 2-й рядок матриці $A$ на 1-й стовпець матриці $B$: $(AB)_{21} = 3 \\cdot 1 + 0 \\cdot 4 = 3$.',
+    theoryModuleId: 'mod11',
+    theoryAnchorId: 'm11-multiplication',
+    theoryLinkLabel: 'Добуток матриць',
+  },
+  {
+    id: 'ft-26',
+    moduleId: 'mod11',
+    type: 'choice',
+    prompt: '[Лекція 1] Яка умова визначає, що квадратна матриця $A^{-1}$ є оберненою до квадратної матриці $A$?',
+    options: [
+      { id: 'a', text: '$A \\cdot A^{-1} = A^{-1} \\cdot A = E$' },
+      { id: 'b', text: '$A + A^{-1} = E$' },
+      { id: 'c', text: '$A \\cdot A^{-1} = \\mathbf{0}$' },
+      { id: 'd', text: '$(A^{-1})_{ij} = \\frac{1}{a_{ij}}$ для всіх $i, j$' },
+    ],
+    correctId: 'a',
+    explanation: 'За Означенням 15 оберненою до квадратної матриці $A$ є матриця $A^{-1}$, що задовольняє двосторонню рівність $A \\cdot A^{-1} = A^{-1} \\cdot A = E$.',
+    theoryModuleId: 'mod11',
+    theoryAnchorId: 'm11-inverse',
+    theoryLinkLabel: 'Обернена матриця',
   },
 ];
