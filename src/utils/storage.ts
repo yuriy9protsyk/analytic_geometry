@@ -4,6 +4,7 @@ const STORAGE_KEY = 'analytic-geometry-trainer-v1';
 
 const ALL_MODULE_IDS: ModuleId[] = [
   'mod11',
+  'mod12',
   'mod0',
   'mod1',
   'mod2',
@@ -28,6 +29,7 @@ export function createDefaultProgress(): UserProgress {
     theme: 'light',
     theoryRead: {
       mod11: false,
+      mod12: false,
       mod0: false,
       mod1: false,
       mod2: false,

@@ -11,9 +11,11 @@ import { module8 } from './module8';
 import { module9 } from './module9';
 import { module10 } from './module10';
 import { module11 } from './module11';
+import { module12 } from './module12';
 
 export const COURSE_MODULES: CourseModule[] = [
   module11,
+  module12,
   module0,
   module1,
   module2,
@@ -40,6 +42,7 @@ export const MODULE_MAP: Record<ModuleId, CourseModule> = {
   mod9: module9,
   mod10: module10,
   mod11: module11,
+  mod12: module12,
 };
 
 export const FINAL_TEST_QUESTIONS: QuizQuestion[] = [
@@ -461,5 +464,35 @@ export const FINAL_TEST_QUESTIONS: QuizQuestion[] = [
     theoryModuleId: 'mod11',
     theoryAnchorId: 'm11-inverse',
     theoryLinkLabel: 'Обернена матриця',
+  },
+  {
+    id: 'ft-27',
+    moduleId: 'mod12',
+    type: 'numeric',
+    prompt: '[Лекція 2] Нехай $A$ — квадратна матриця порядку $n = 3$ із визначником $\\det A = 4$. Знайдіть $\\det(2A^T)$.',
+    inputLabel: '$\\det(2A^T) =$',
+    expected: 32,
+    placeholder: 'Число',
+    explanation: 'За властивістю В1 $\\det(A^T) = \\det A = 4$, а за Наслідком 2 для $n = 3$: $\\det(2A^T) = 2^3 \\det A = 8 \\cdot 4 = 32$.',
+    theoryModuleId: 'mod12',
+    theoryAnchorId: 'm12-det-properties',
+    theoryLinkLabel: 'Властивості визначників',
+  },
+  {
+    id: 'ft-28',
+    moduleId: 'mod12',
+    type: 'choice',
+    prompt: '[Лекція 2] Після зведення матриці $A = \\begin{pmatrix} 1 & -2 & 2 & 1 \\\\ 1 & -2 & 2 & -1 \\\\ 1 & -2 & 2 & 5 \\end{pmatrix}$ до східчастого вигляду отримано $\\begin{pmatrix} 1 & -2 & 2 & 1 \\\\ 0 & 0 & 0 & -2 \\\\ 0 & 0 & 0 & 0 \\end{pmatrix}$. Чому дорівнює $\\operatorname{rank} A$?',
+    options: [
+      { id: 'a', text: '$\\operatorname{rank} A = 2$' },
+      { id: 'b', text: '$\\operatorname{rank} A = 3$' },
+      { id: 'c', text: '$\\operatorname{rank} A = 4$' },
+      { id: 'd', text: '$\\operatorname{rank} A = 1$' },
+    ],
+    correctId: 'a',
+    explanation: 'Ранг східчастої матриці дорівнює кількості її ненульових рядків (Приклад 9 лекції), тобто $\\operatorname{rank} A = 2$.',
+    theoryModuleId: 'mod12',
+    theoryAnchorId: 'm12-rank-echelon',
+    theoryLinkLabel: 'Східчаста форма та ранг',
   },
 ];

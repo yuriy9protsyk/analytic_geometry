@@ -94,7 +94,7 @@ export function Sidebar({
                 Аналітична Геометрія
               </div>
               <div className="text-[11px] font-medium text-sidebar-subtle">
-                Лекція 1 · §3 · Лекції 10–14 · Вища математика
+                Лекції 1–2 · §3 · Лекції 10–14 · Вища математика
               </div>
             </div>
           </button>

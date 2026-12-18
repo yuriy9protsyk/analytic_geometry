@@ -105,7 +105,7 @@ export function DashboardView({ progress, onOpenModule, onOpenSection }: Dashboa
             <div className="space-y-1">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">
                 <Sparkles className="h-3.5 w-3.5" />
-                Інтерактивний вебтренажер · Лекція 1 · §3 · Лекції 10–14
+                Інтерактивний вебтренажер · Лекції 1–2 · §3 · Лекції 10–14
               </span>
               <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground text-balance">
                 Аналітична геометрія та лінійна алгебра

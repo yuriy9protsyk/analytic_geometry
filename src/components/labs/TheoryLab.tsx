@@ -2,6 +2,7 @@ import type { LabId, LabMission } from '../../types/course';
 import { TheoryLab2D } from './TheoryLab2D';
 import { TheoryLab3D } from './TheoryLab3D';
 import { TheoryLabLection1 } from './TheoryLabLection1';
+import { TheoryLabLection2 } from './TheoryLabLection2';
 import { TheoryLabLection10 } from './TheoryLabLection10';
 import { TheoryLabLection11 } from './TheoryLabLection11';
 import { TheoryLabLection12 } from './TheoryLabLection12';
@@ -37,6 +38,9 @@ export function TheoryLab({
     case 'm11-matrix-ops-lab':
     case 'm11-matrix-mult-lab':
       return <TheoryLabLection1 labId={labId} {...missionProps} />;
+    case 'm12-det-geom-lab':
+    case 'm12-rank-echelon-lab':
+      return <TheoryLabLection2 labId={labId} {...missionProps} />;
     case 'm6-linear-comb-subspace':
     case 'm6-rotation-translation':
     case 'm6-euclidean-norm':
