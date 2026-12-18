@@ -12,10 +12,12 @@ import { module9 } from './module9';
 import { module10 } from './module10';
 import { module11 } from './module11';
 import { module12 } from './module12';
+import { module13 } from './module13';
 
 export const COURSE_MODULES: CourseModule[] = [
   module11,
   module12,
+  module13,
   module0,
   module1,
   module2,
@@ -43,6 +45,7 @@ export const MODULE_MAP: Record<ModuleId, CourseModule> = {
   mod10: module10,
   mod11: module11,
   mod12: module12,
+  mod13: module13,
 };
 
 export const FINAL_TEST_QUESTIONS: QuizQuestion[] = [
@@ -494,5 +497,35 @@ export const FINAL_TEST_QUESTIONS: QuizQuestion[] = [
     theoryModuleId: 'mod12',
     theoryAnchorId: 'm12-rank-echelon',
     theoryLinkLabel: 'Східчаста форма та ранг',
+  },
+  {
+    id: 'ft-29',
+    moduleId: 'mod13',
+    type: 'numeric',
+    prompt: '[Лекція 3] Розв’яжіть систему $\\begin{cases} 3x_1 - x_2 = 5, \\\\ 2x_1 + 4x_2 = 8 \\end{cases}$ за правилом Крамера. Чому дорівнює $x_2$?',
+    inputLabel: '$x_2 =$',
+    expected: 1,
+    placeholder: 'Число',
+    explanation: '$\\Delta = 3\\cdot 4 - (-1)\\cdot 2 = 14$, $\\Delta_2 = 3\\cdot 8 - 5\\cdot 2 = 14$, отже $x_2 = \\frac{14}{14} = 1$.',
+    theoryModuleId: 'mod13',
+    theoryAnchorId: 'm13-cramer-inverse',
+    theoryLinkLabel: 'Правило Крамера',
+  },
+  {
+    id: 'ft-30',
+    moduleId: 'mod13',
+    type: 'choice',
+    prompt: '[Лекція 3] За теоремою Кронекера–Капеллі СЛАР із $n$ невідомими має **безліч розв’язків**, коли:',
+    options: [
+      { id: 'a', text: '$\\operatorname{rank} A = \\operatorname{rank}(A|\\mathbf{b}) < n$' },
+      { id: 'b', text: '$\\operatorname{rank} A = \\operatorname{rank}(A|\\mathbf{b}) = n$' },
+      { id: 'c', text: '$\\operatorname{rank} A \\ne \\operatorname{rank}(A|\\mathbf{b})$' },
+      { id: 'd', text: '$\\det A \\ne 0$' },
+    ],
+    correctId: 'a',
+    explanation: 'Збіг рангів гарантує сумісність, а нерівність $r < n$ залишає $n - r \\ge 1$ вільних параметрів, тож розв’язків безліч.',
+    theoryModuleId: 'mod13',
+    theoryAnchorId: 'm13-kronecker-capelli',
+    theoryLinkLabel: 'Теорема Кронекера–Капеллі',
   },
 ];

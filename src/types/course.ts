@@ -1,4 +1,4 @@
-export type ModuleId = 'mod0' | 'mod1' | 'mod2' | 'mod3' | 'mod4' | 'mod5' | 'mod6' | 'mod7' | 'mod8' | 'mod9' | 'mod10' | 'mod11' | 'mod12';
+export type ModuleId = 'mod0' | 'mod1' | 'mod2' | 'mod3' | 'mod4' | 'mod5' | 'mod6' | 'mod7' | 'mod8' | 'mod9' | 'mod10' | 'mod11' | 'mod12' | 'mod13';
 
 export type NavSection = 'dashboard' | ModuleId | 'final-test' | 'review-capsule';
 
@@ -36,7 +36,9 @@ export type LabId =
   | 'm11-matrix-ops-lab'
   | 'm11-matrix-mult-lab'
   | 'm12-det-geom-lab'
-  | 'm12-rank-echelon-lab';
+  | 'm12-rank-echelon-lab'
+  | 'm13-cramer-2d-lab'
+  | 'm13-gauss-kc-lab';
 
 export type Visual2DScene =
   | {
