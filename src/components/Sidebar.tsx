@@ -94,7 +94,7 @@ export function Sidebar({
                 Аналітична Геометрія
               </div>
               <div className="text-[11px] font-medium text-sidebar-subtle">
-                Лекції 1–5, 7–9 · §3 · Лекції 10–14 · Вища математика
+                Модуль 0 · §3 · Лекції 1–5, 7–14 · Вища математика
               </div>
             </div>
           </button>
@@ -126,11 +126,10 @@ export function Sidebar({
             </button>
           </div>
 
-          <div className="space-y-1">
-            <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-sidebar-subtle">
-              Модулі курсу
-            </div>
-            {COURSE_MODULES.map((mod) => {
+          {(() => {
+            const coreModules = COURSE_MODULES.filter((mod) => !mod.code.startsWith('Лекція'));
+            const lectureModules = COURSE_MODULES.filter((mod) => mod.code.startsWith('Лекція'));
+            const renderModuleButton = (mod: (typeof COURSE_MODULES)[number]) => {
               const metrics = getModuleMetrics(
                 mod.id,
                 mod.examples.map((ex) => ex.id),
@@ -198,8 +197,26 @@ export function Sidebar({
                   </div>
                 </button>
               );
-            })}
-          </div>
+            };
+
+            return (
+              <>
+                <div className="space-y-1">
+                  <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-sidebar-subtle">
+                    Модулі курсу
+                  </div>
+                  {coreModules.map(renderModuleButton)}
+                </div>
+
+                <div className="space-y-1">
+                  <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-sidebar-subtle">
+                    Лекції
+                  </div>
+                  {lectureModules.map(renderModuleButton)}
+                </div>
+              </>
+            );
+          })()}
 
           <div className="space-y-1.5">
             <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-sidebar-subtle">
