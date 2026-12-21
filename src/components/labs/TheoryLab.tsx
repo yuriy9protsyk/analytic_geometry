@@ -4,6 +4,11 @@ import { TheoryLab3D } from './TheoryLab3D';
 import { TheoryLabLection1 } from './TheoryLabLection1';
 import { TheoryLabLection2 } from './TheoryLabLection2';
 import { TheoryLabLection3 } from './TheoryLabLection3';
+import { TheoryLabLection4 } from './TheoryLabLection4';
+import { TheoryLabLection5 } from './TheoryLabLection5';
+import { TheoryLabLection7 } from './TheoryLabLection7';
+import { TheoryLabLection8 } from './TheoryLabLection8';
+import { TheoryLabLection9 } from './TheoryLabLection9';
 import { TheoryLabLection10 } from './TheoryLabLection10';
 import { TheoryLabLection11 } from './TheoryLabLection11';
 import { TheoryLabLection12 } from './TheoryLabLection12';
@@ -45,6 +50,21 @@ export function TheoryLab({
     case 'm13-cramer-2d-lab':
     case 'm13-gauss-kc-lab':
       return <TheoryLabLection3 labId={labId} {...missionProps} />;
+    case 'm14-dot-proj-lab':
+    case 'm14-cross-area-lab':
+      return <TheoryLabLection4 labId={labId} {...missionProps} />;
+    case 'm15-polar-ratio-lab':
+    case 'm15-cyl-cone-lab':
+      return <TheoryLabLection5 labId={labId} dark={dark} {...missionProps} />;
+    case 'm16-plane-pencil-lab':
+    case 'm16-plane-norm-dist-lab':
+      return <TheoryLabLection7 labId={labId} dark={dark} {...missionProps} />;
+    case 'm17-line-plane-lab':
+    case 'm17-skew-lines-lab':
+      return <TheoryLabLection8 labId={labId} dark={dark} {...missionProps} />;
+    case 'm18-conic-ecc-lab':
+    case 'm18-tangent-lab':
+      return <TheoryLabLection9 labId={labId} {...missionProps} />;
     case 'm6-linear-comb-subspace':
     case 'm6-rotation-translation':
     case 'm6-euclidean-norm':

@@ -1,4 +1,4 @@
-export type ModuleId = 'mod0' | 'mod1' | 'mod2' | 'mod3' | 'mod4' | 'mod5' | 'mod6' | 'mod7' | 'mod8' | 'mod9' | 'mod10' | 'mod11' | 'mod12' | 'mod13';
+export type ModuleId = 'mod0' | 'mod1' | 'mod2' | 'mod3' | 'mod4' | 'mod5' | 'mod6' | 'mod7' | 'mod8' | 'mod9' | 'mod10' | 'mod11' | 'mod12' | 'mod13' | 'mod14' | 'mod15' | 'mod16' | 'mod17' | 'mod18';
 
 export type NavSection = 'dashboard' | ModuleId | 'final-test' | 'review-capsule';
 
@@ -38,7 +38,17 @@ export type LabId =
   | 'm12-det-geom-lab'
   | 'm12-rank-echelon-lab'
   | 'm13-cramer-2d-lab'
-  | 'm13-gauss-kc-lab';
+  | 'm13-gauss-kc-lab'
+  | 'm14-dot-proj-lab'
+  | 'm14-cross-area-lab'
+  | 'm15-polar-ratio-lab'
+  | 'm15-cyl-cone-lab'
+  | 'm16-plane-pencil-lab'
+  | 'm16-plane-norm-dist-lab'
+  | 'm17-line-plane-lab'
+  | 'm17-skew-lines-lab'
+  | 'm18-conic-ecc-lab'
+  | 'm18-tangent-lab';
 
 export type Visual2DScene =
   | {
